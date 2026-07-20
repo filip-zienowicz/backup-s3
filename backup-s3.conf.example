@@ -1,0 +1,34 @@
+# /etc/backup-s3.conf
+# Konfiguracja backup-s3. Skopiuj jako /etc/backup-s3.conf (chmod 600).
+
+# Nazwa remote z /etc/backup-s3/rclone.conf
+RCLONE_REMOTE="s3-backup"
+
+# Bucket docelowy (musi istniec)
+BUCKET_NAME="my-backup-bucket"
+
+# Katalogi do backupu (space-separated)
+BACKUP_DIRS="/root /home /usr/local/bin /etc /opt"
+
+# Szyfrowanie age (true/false)
+ENCRYPT_ENABLED=true
+
+# Klucze publiczne age - upowaznione do odszyfrowania.
+# To public keys (age1... lub age1yubikey1...), bezpieczne do trzymania
+# w configu. Klucze prywatne (do dekrypcji) ZOSTAJA OFFLINE / na yubikey.
+RECIPIENTS=(
+    "age1example0replaceme..."
+    "age1yubikey1example..."
+)
+
+# Opcjonalne ----------------------------------------------------------------
+
+# Katalog tymczasowy na archiwum przed uploadem (default: /tmp/backup-s3)
+# TEMP_DIR="/var/cache/backup-s3"
+
+# Nadpisz nazwe serwera (default: hostname -s lowercase)
+# SERVER_NAME="myhost.example.com"
+
+# Storage class S3 (MinIO ignoruje, AWS/Wasabi honoruja)
+# Wartosci: STANDARD | STANDARD_IA | INTELLIGENT_TIERING | GLACIER | DEEP_ARCHIVE
+# STORAGE_CLASS="STANDARD"
